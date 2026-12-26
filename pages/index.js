@@ -22,7 +22,7 @@ export default function Home({
 
         <meta
           name="description"
-          content="SIVAAH 92.5% silver jewellery in Faizabad, Ayodhya & Nawabganj, Gonda — rings, studs, men's chains, payal and silver gifts with real weight and open price hisaab. Stores open daily 11 AM–8 PM."
+          content="SIVAAH 92.5% silver jewellery in Faizabad, Ayodhya & Nawabganj, Gonda — rings, studs, men's chains, payal and silver gifts with real weight and transparent pricing. Stores open daily 11 AM–8 PM."
         />
 
         <meta
@@ -1735,7 +1735,7 @@ export default function Home({
         <div className="sivaah-container">
           <div className="sivaah-eyebrow">VISIT US</div>
           <h2 className="sivaah-section-title">Silver jewellery stores in Faizabad &amp; Nawabganj</h2>
-          <p>Asli 92.5% silver, real weight aur khula price hisaab — dukaan par aakar dekho, ya WhatsApp par design aur price poochho.</p>
+          <p>92.5% Sterling Silver with real weight and transparent pricing. Visit either store, or message us on WhatsApp for designs and prices.</p>
           <div style={{display:"flex",gap:16,flexWrap:"wrap",marginTop:24}}>
             <div style={{flex:"1 1 280px",border:"1px solid #e5dbce",borderRadius:16,padding:24}}>
               <h3>Faizabad, Ayodhya</h3>

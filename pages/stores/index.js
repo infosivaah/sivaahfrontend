@@ -16,8 +16,7 @@ export default function StoresIndex() {
       <div className="container my-5">
         <h1 className="fw-semibold">SIVAAH Stores — Faizabad &amp; Nawabganj</h1>
         <p style={{ maxWidth: 720, lineHeight: 1.8 }}>
-          Asli 92.5% silver jewellery, real weight aur khula price hisaab. Dono dukaan roz
-          11 AM – 8 PM khuli hain.
+          92.5% Sterling Silver jewellery with real weight and transparent pricing. Both stores are open daily from 11 AM to 8 PM.
         </p>
         <div className="row g-4 my-4">
           {stores.map((s) => (

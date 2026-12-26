@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FaInstagram, FaFacebookF, FaWhatsapp, FaEnvelope } from "react-icons/fa";
+import { STORES, storeDirectionsUrl, storeMapEmbedUrl } from "../../lib/stores";
 
 export default function Footer() {
   return (
@@ -72,7 +73,7 @@ export default function Footer() {
                 <Link href="/offline-policies">6-Month Plating Warranty</Link>
               </li>
               <li className="footer-desc">
-                92.5% silver. No hallmark — weight, rate and exchange hisaab shown openly.
+                92.5% Sterling Silver. Real Weight. Transparent Pricing.
               </li>
             </ul>
           </div>
@@ -138,6 +139,8 @@ export default function Footer() {
                 Open daily 11 AM – 8 PM
                 <br />
                 <a href="tel:+918090565000">+91 80905 65000</a>
+                <br />
+                <a href={storeDirectionsUrl(STORES.faizabad)} target="_blank" rel="noopener noreferrer">Faizabad on Google Maps</a>
               </li>
 
               <li className="mt-3">
@@ -150,22 +153,33 @@ export default function Footer() {
                 Open daily 11 AM – 8 PM
                 <br />
                 <a href="tel:+918090565000">+91 80905 65000</a>
+                <br />
+                <a href={storeDirectionsUrl(STORES.nawabganj)} target="_blank" rel="noopener noreferrer">Nawabganj on Google Maps</a>
               </li>
             </ul>
           </div>
 
         </div>
 
-        {/* MAP */}
-        <div className="row mt-4">
-          <div className="col-12">
-            <div className="footer-map">
-              <iframe
-                src="https://www.google.com/maps?q=Shobha+Silvers+Nawabganj+Gonda&output=embed"
-                loading="lazy"
-              />
+        {/* STORE MAPS */}
+        <div className="row mt-4 g-4">
+          {[STORES.faizabad, STORES.nawabganj].map((store) => (
+            <div className="col-md-6" key={store.slug}>
+              <h6 className="footer-title">{store.shortName} Store Map</h6>
+              <div className="footer-map mt-3">
+                <iframe
+                  title={`SIVAAH ${store.shortName} store on Google Maps`}
+                  src={storeMapEmbedUrl(store)}
+                  loading="lazy"
+                />
+              </div>
+              <p className="mt-2">
+                <a href={storeDirectionsUrl(store)} target="_blank" rel="noopener noreferrer">
+                  Open {store.shortName} in Google Maps
+                </a>
+              </p>
             </div>
-          </div>
+          ))}
         </div>
 
         {/* BOTTOM */}

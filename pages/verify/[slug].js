@@ -245,7 +245,7 @@ export default function VerifyPage() {
 
                         <p className="description">
 
-                            This jewellery piece has been handcrafted using authentic 925 Sterling Silver and checked under Sivaah quality standards for finishing and craftsmanship. It is 92.5% silver and is not hallmarked.
+                            This jewellery piece has been handcrafted using authentic 925 Sterling Silver and checked under Sivaah quality standards for finishing and craftsmanship. It is 92.5% Sterling Silver, presented with its real weight and transparent pricing.
 
                         </p>
 

@@ -118,7 +118,7 @@ export default function ProductPage({ product, silverRate }) {
     {
       q: "How to check if 925 silver is real?",
 
-      a: "SIVAAH pieces are 92.5% silver and are not hallmarked — we say this openly. Check the real weight and price hisaab on this page, and our exchange policy is the proof we stand behind."
+      a: "Every SIVAAH piece is 92.5% Sterling Silver. Check its real weight and transparent price breakdown on this page, backed by our exchange policy."
     },
 
     {
@@ -383,7 +383,7 @@ export default function ProductPage({ product, silverRate }) {
                     "@type": "Answer",
 
                     text:
-                      "SIVAAH pieces are 92.5% silver and are not hallmarked. We show the real weight and price hisaab openly, and our exchange policy backs every piece."
+                      "Every SIVAAH piece is 92.5% Sterling Silver, with its real weight and transparent price breakdown shown openly and backed by our exchange policy."
                   }
                 },
 
@@ -2318,7 +2318,7 @@ export default function ProductPage({ product, silverRate }) {
                   <svg className="pdp-trust-icon" viewBox="0 0 24 24">
                     <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" />
                   </svg>
-                  <span className="pdp-trust-label">92.5% Silver<br />No Hallmark</span>
+                  <span className="pdp-trust-label">92.5% Sterling<br />Silver</span>
                 </div>
                 <div className="pdp-trust-item">
                   <svg className="pdp-trust-icon" viewBox="0 0 24 24">
@@ -2430,7 +2430,7 @@ export default function ProductPage({ product, silverRate }) {
                       <div className="pdp-pricing-meta">
 
                         {product.grams}g •
-                        92.5% silver (no hallmark) •
+                        92.5% Sterling Silver • Real Weight • Transparent Pricing •
                         Rhodium plated •
                         Pan India delivery
 
@@ -2700,14 +2700,14 @@ export default function ProductPage({ product, silverRate }) {
                 ))}
 
               </div>
-              {/* Honest silver note */}
+              {/* Sterling silver note */}
               <div className="pdp-honest">
                 <svg className="pdp-honest-icon" viewBox="0 0 24 24">
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                 </svg>
                 <div>
-                  <div className="pdp-honest-title">Honest 92.5% Silver — No Hallmark</div>
-                  <div className="pdp-honest-sub">Real weight and price hisaab shown openly. Exchange policy is our proof.</div>
+                  <div className="pdp-honest-title">92.5% Sterling Silver</div>
+                  <div className="pdp-honest-sub">Real Weight. Transparent Pricing. Backed by our exchange policy.</div>
                 </div>
               </div>
 

@@ -142,7 +142,7 @@ export default function Cart() {
                 </div>
 
                 <div className="cart-empty-card-sub">
-                  92.5% silver (no hallmark) with premium craftsmanship.
+                  92.5% Sterling Silver with premium craftsmanship, real weight and transparent pricing.
                 </div>
               </div>
 

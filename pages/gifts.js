@@ -24,7 +24,7 @@ export default function GiftsPage() {
         <title>Silver Gifts | 92.5% Silver Jewellery Gifts – SIVAAH</title>
         <meta
           name="description"
-          content="Gift 92.5% silver jewellery from SIVAAH — rings, studs, pendants, chains and bracelets for birthday, anniversary and wedding. Real weight, honest price hisaab. Faizabad & Nawabganj."
+          content="Gift 92.5% silver jewellery from SIVAAH — rings, studs, pendants, chains and bracelets for birthday, anniversary and wedding. Real weight and transparent pricing. Faizabad & Nawabganj."
         />
         <link rel="canonical" href="https://www.sivaah.in/gifts" />
       </Head>
@@ -33,8 +33,7 @@ export default function GiftsPage() {
         <div className="text-center mb-5">
           <h1 className="fw-semibold">Silver Gifts</h1>
           <p style={{ maxWidth: 640, margin: "0 auto", lineHeight: 1.8 }}>
-            92.5% silver jewellery, real weight and price hisaab shown openly.
-            No hallmark — we say it clearly, and our exchange policy backs every piece.
+            92.5% Sterling Silver jewellery with real weight and transparent pricing on every piece.
           </p>
         </div>
 

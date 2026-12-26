@@ -1,4 +1,6 @@
 import Head from "next/head";
+import Link from "next/link";
+import { STORES, storeDirectionsUrl, storeMapEmbedUrl } from "../lib/stores";
 
 export default function AboutPage() {
   return (
@@ -86,22 +88,39 @@ export default function AboutPage() {
                 </a>
               </p>
 
-              <p className="mb-0">
-                📍 Shobha Silvers, Near Purani Sabji Mandi,
+              <p className="mb-2">
+                Faizabad Store: Chowk, 223, opposite Gun House, Rikabganj,
+                Faizabad, Uttar Pradesh – 224001 · Open daily 11 AM – 8 PM
                 <br />
-                Nawabganj, Gonda, Uttar Pradesh – 271303
+                <a href={storeDirectionsUrl(STORES.faizabad)} target="_blank" rel="noopener noreferrer">Open Faizabad in Google Maps</a>
+                {" · "}<Link href="/stores/faizabad">Faizabad store details</Link>
+              </p>
+              <p className="mb-0">
+                Nawabganj Store: Shobha Complex, Nawabganj,
+                Gonda, Uttar Pradesh – 271303 · Open daily 11 AM – 8 PM
+                <br />
+                <a href={storeDirectionsUrl(STORES.nawabganj)} target="_blank" rel="noopener noreferrer">Open Nawabganj in Google Maps</a>
+                {" · "}<Link href="/stores/nawabganj">Nawabganj store details</Link>
               </p>
             </div>
 
-            {/* MAP */}
-            <div className="mt-4 rounded overflow-hidden">
-              <iframe
-                src="https://www.google.com/maps?q=Shobha+Silvers+Nawabganj+Gonda&output=embed"
-                width="100%"
-                height="260"
-                style={{ border: 0 }}
-                loading="lazy"
-              ></iframe>
+            {/* STORE MAPS */}
+            <div className="row mt-4 g-4">
+              {[STORES.faizabad, STORES.nawabganj].map((store) => (
+                <div className="col-md-6" key={store.slug}>
+                  <h4 className="h6">{store.shortName} Store Map</h4>
+                  <div className="rounded overflow-hidden">
+                    <iframe
+                      title={`SIVAAH ${store.shortName} store on Google Maps`}
+                      src={storeMapEmbedUrl(store)}
+                      width="100%"
+                      height="260"
+                      style={{ border: 0 }}
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </div>
+              ))}
             </div>
 
           </div>

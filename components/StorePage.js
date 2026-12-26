@@ -25,16 +25,16 @@ export default function StorePage({ store }) {
   const otherName = other === "faizabad" ? "Faizabad" : "Nawabganj";
   const faq = [
     {
-      q: `SIVAAH ${store.shortName} store kahan hai?`,
-      a: `${store.addressLine}. Roz subah 11 baje se raat 8 baje tak khula hai.`,
+      q: `Where is the SIVAAH ${store.shortName} store?`,
+      a: `${store.addressLine}. The store is open daily from 11 AM to 8 PM.`,
     },
     {
-      q: "Kya silver asli 92.5% hai? Hallmark hai kya?",
-      a: "Haan, pieces 92.5% silver ke hain. Hallmark nahi hai — ye baat hum saaf bolte hain. Har piece ka real weight aur price hisaab khula dikhaya jata hai, aur exchange policy hamari pehchan hai.",
+      q: "What silver jewellery does SIVAAH offer?",
+      a: "SIVAAH offers 92.5% Sterling Silver jewellery with real weight and transparent pricing on every piece, backed by our exchange policy.",
     },
     {
-      q: "Gift ke liye silver jewellery milegi?",
-      a: "Haan, birthday, anniversary aur wedding ke liye silver rings, pendants, studs, chains aur bracelets gift ke liye milte hain. Budget ke hisaab se WhatsApp par design aur price bhi pooch sakte hain.",
+      q: "Can I buy silver jewellery for gifting here?",
+      a: "Yes. Choose silver rings, pendants, studs, chains and bracelets for birthdays, anniversaries and weddings. You can also message us on WhatsApp for designs and prices within your budget.",
     },
   ];
   return (
@@ -87,8 +87,8 @@ export default function StorePage({ store }) {
         </h1>
         <p style={{ maxWidth: 760, lineHeight: 1.8 }}>{store.intro}</p>
         <p style={{ maxWidth: 760, lineHeight: 1.8 }}>
-          Har piece par real weight, aaj ka silver rate aur making ka poora hisaab — koi chhupa
-          charge nahi. 92.5% silver, hallmark nahi hai aur ye hum saaf bolte hain.
+Every piece shows its real weight, the silver rate used and a transparent price
+          breakdown, with no hidden charges. 92.5% Sterling Silver, real weight and transparent pricing.
         </p>
 
         <div className="row g-4 my-4">
@@ -107,7 +107,7 @@ export default function StorePage({ store }) {
                   Get Directions
                 </a>
                 <a className="btn btn-outline-dark" href={STORE_WHATSAPP} target="_blank" rel="noopener noreferrer">
-                  WhatsApp par poochho
+                  Ask on WhatsApp
                 </a>
                 <a className="btn btn-outline-dark" href="tel:+918090565000">
                   Call Store
@@ -125,7 +125,7 @@ export default function StorePage({ store }) {
           </div>
         </div>
 
-        <h2 className="h5 mb-3">{store.shortName} store par kya milega</h2>
+        <h2 className="h5 mb-3">What you will find at our {store.shortName} store</h2>
         <div className="row g-3 mb-5">
           {categories.map((c) => (
             <div className="col-6 col-md-3" key={c.label}>
@@ -136,7 +136,7 @@ export default function StorePage({ store }) {
           ))}
         </div>
 
-        <h2 className="h5 mb-3">Aksar poochhe jaane wale sawaal</h2>
+        <h2 className="h5 mb-3">Frequently asked questions</h2>
         {faq.map((f) => (
           <div key={f.q} className="mb-3" style={{ maxWidth: 760 }}>
             <strong>{f.q}</strong>
@@ -145,7 +145,7 @@ export default function StorePage({ store }) {
         ))}
 
         <p className="mt-4">
-          Dusra store: <Link href={`/stores/${other}`}>SIVAAH {otherName}</Link> ·{" "}
+          Visit our other store: <Link href={`/stores/${other}`}>SIVAAH {otherName}</Link> ·{" "}
           <Link href="/offline-policies">Exchange &amp; plating policies</Link> ·{" "}
           <Link href="/gifts">Silver gifts</Link>
         </p>

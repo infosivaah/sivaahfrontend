@@ -209,7 +209,7 @@ export default function EditProduct() {
         className="form-control mb-2"
         name="videoUrl"
         type="url"
-        placeholder="Product Video Link (YouTube / Instagram Reel / mp4) — optional, bas link daalo"
+        placeholder="Product Video Link (YouTube / Instagram Reel / mp4) — optional"
         value={form.videoUrl}
         onChange={handleChange}
       />
