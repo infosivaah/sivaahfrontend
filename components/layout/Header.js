@@ -69,8 +69,7 @@ export default function Header() {
             href="/"
             className="sivaah-logo-link"
             aria-label="SIVAAH Home"
-             reloadDocument
-          >
+                     >
             <Image
               src="/logo.png"
               alt="SIVAAH 925 Fine Silver Jewels"
@@ -86,31 +85,31 @@ export default function Header() {
 
           <nav className="sivaah-main-nav">
 
-            <Link href="/shop"  reloadDocument>
+            <Link href="/shop" >
               Shop
             </Link>
 
-            <Link href="/collections/rings"  reloadDocument>
+            <Link href="/collections/rings" >
               Rings
             </Link>
 
-            <Link href="/collections/earrings"  reloadDocument>
+            <Link href="/collections/earrings" >
               Earrings
             </Link>
 
-            <Link href="/collections/pendants"  reloadDocument>
+            <Link href="/collections/pendants" >
               Pendants
             </Link>
 
-            <Link href="/collections/bracelets"  reloadDocument>
+            <Link href="/collections/bracelets" >
               Bracelets
             </Link>
 
-            <Link href="/collections/anklets"  reloadDocument>
+            <Link href="/collections/anklets" >
               Anklets
             </Link>
 
-            <Link href="/gifts"  reloadDocument>
+            <Link href="/gifts" >
               Gifts
             </Link>
 
@@ -373,7 +372,7 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/shop"
+                href="/gifts"
                 onClick={() =>
                   setMenuOpen(false)
                 }
@@ -398,7 +397,7 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/contact"
+                href="tel:+918090565000"
                 onClick={() =>
                   setMenuOpen(false)
                 }

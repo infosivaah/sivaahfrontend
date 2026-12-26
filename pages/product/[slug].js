@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { useCart } from "../../context/CartContext";
 import ProductSkeleton from "../../components/skeletons/ProductSkeleton";
 import Image from "next/image";
+import ProductVideo from "../../components/ProductVideo";
+import { parseProductVideo } from "../../lib/productVideo";
 export default function ProductPage({ product, silverRate }) {
 
   const router = useRouter();
@@ -12,6 +14,7 @@ export default function ProductPage({ product, silverRate }) {
   }
   const { addToCart } = useCart();
   const [activeImage, setActiveImage] = useState(0);
+  const [showVideo, setShowVideo] = useState(true);
   const [showCartPopup, setShowCartPopup] = useState(false);
   const [showPricing, setShowPricing] =
     useState(false);
@@ -115,7 +118,7 @@ export default function ProductPage({ product, silverRate }) {
     {
       q: "How to check if 925 silver is real?",
 
-      a: "Authentic sterling silver jewellery usually carries a 925 hallmark stamp and BIS hallmark certification."
+      a: "SIVAAH pieces are 92.5% silver and are not hallmarked — we say this openly. Check the real weight and price hisaab on this page, and our exchange policy is the proof we stand behind."
     },
 
     {
@@ -167,6 +170,8 @@ export default function ProductPage({ product, silverRate }) {
       "/upload/",
       "/upload/w_900,q_auto,f_auto/"
     );
+
+  const hasVideo = Boolean(parseProductVideo(product.videoUrl));
 
   const seoTitle =
     product?.seo?.title ||
@@ -378,7 +383,7 @@ export default function ProductPage({ product, silverRate }) {
                     "@type": "Answer",
 
                     text:
-                      "Real sterling silver jewellery usually carries a 925 hallmark stamp. You can also verify authenticity through BIS hallmarking and jeweller certification."
+                      "SIVAAH pieces are 92.5% silver and are not hallmarked. We show the real weight and price hisaab openly, and our exchange policy backs every piece."
                   }
                 },
 
@@ -914,8 +919,8 @@ export default function ProductPage({ product, silverRate }) {
             letter-spacing: 0.04em;
           }
 
-          /* ── Hallmark card ── */
-          .pdp-hallmark {
+          /* ── Honest silver card ── */
+          .pdp-honest {
             margin-top: 1.5rem;
             padding: 1.1rem 1.2rem;
             border: 0.5px solid #D9D5C8;
@@ -925,7 +930,7 @@ export default function ProductPage({ product, silverRate }) {
             gap: 13px;
             background: #FFFFFF;
           }
-          .pdp-hallmark-icon {
+          .pdp-honest-icon {
             width: 24px;
             height: 24px;
             stroke: #9B8F78;
@@ -935,14 +940,14 @@ export default function ProductPage({ product, silverRate }) {
             stroke-linejoin: round;
             flex-shrink: 0;
           }
-          .pdp-hallmark-title {
+          .pdp-honest-title {
             font-family: 'Cormorant Garamond', serif;
             font-size: 15px;
             font-weight: 400;
             color: #1C1C1A;
             margin-bottom: 2px;
           }
-          .pdp-hallmark-sub {
+          .pdp-honest-sub {
             font-size: 10px;
             color: #8A8678;
             letter-spacing: 0.06em;
@@ -2031,7 +2036,7 @@ export default function ProductPage({ product, silverRate }) {
                   Number(product?.price || 0),
 
                 availability:
-                  product?.quantity > 0
+                  (product?.stock ?? product?.quantity ?? 0) > 0
 
                     ? "https://schema.org/InStock"
 
@@ -2059,7 +2064,7 @@ export default function ProductPage({ product, silverRate }) {
                     "@type":
                       "MonetaryAmount",
 
-                    value: "0",
+                    value: "99",
 
                     currency: "INR"
                   },
@@ -2073,27 +2078,6 @@ export default function ProductPage({ product, silverRate }) {
                       "IN"
                   }
 
-                },
-
-                hasMerchantReturnPolicy: {
-
-                  "@type":
-                    "MerchantReturnPolicy",
-
-                  applicableCountry:
-                    "IN",
-
-                  returnPolicyCategory:
-                    "https://schema.org/MerchantReturnFiniteReturnWindow",
-
-                  merchantReturnDays:
-                    7,
-
-                  returnMethod:
-                    "https://schema.org/ReturnByMail",
-
-                  returnFees:
-                    "https://schema.org/FreeReturn"
                 }
               }
 
@@ -2111,7 +2095,23 @@ export default function ProductPage({ product, silverRate }) {
 
               {/* Fixed square image container — same shape for every product */}
               <div className="pdp-image-area">
-                {mainImage ? (
+                {hasVideo && showVideo ? (
+                  <ProductVideo
+                    videoUrl={product.videoUrl}
+                    title={product.name}
+                    poster={mainImage}
+                    fallback={mainImage ? (
+                      <Image
+                        src={mainImage}
+                        alt={`${product.name} – 925 sterling silver jewellery by SIVAAH`}
+                        fill
+                        priority
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="pdp-main-img"
+                      />
+                    ) : null}
+                  />
+                ) : mainImage ? (
                   <Image
                     src={mainImage}
                     alt={`${product.name} – 925 sterling silver jewellery by SIVAAH`}
@@ -2133,15 +2133,30 @@ export default function ProductPage({ product, silverRate }) {
               </div>
 
               {/* Thumbnails */}
-              {images.length > 1 && (
+              {(hasVideo || images.length > 1) && (
                 <div className="pdp-thumbs">
+                  {hasVideo && (
+                    <button
+                      type="button"
+                      aria-label="Play product video"
+                      className={`pdp-thumb pdp-thumb-video ${showVideo ? "active" : ""}`}
+                      onClick={() => setShowVideo(true)}
+                      style={{
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                        background: "#1C1C1A", color: "#F5F0E8", fontSize: "11px",
+                        letterSpacing: "0.08em", padding: 0,
+                      }}
+                    >
+                      ▶ Video
+                    </button>
+                  )}
                   {images.map((img, i) => (
                     <img
                       key={i}
                       src={img.replace("/upload/", "/upload/w_120,h_120,c_fill,q_auto,f_auto/")}
                       alt={`${product.name} view ${i + 1}`}
-                      className={`pdp-thumb ${i === activeImage ? "active" : ""}`}
-                      onClick={() => setActiveImage(i)}
+                      className={`pdp-thumb ${!showVideo && i === activeImage ? "active" : ""}`}
+                      onClick={() => { setShowVideo(false); setActiveImage(i); }}
                     />
                   ))}
                 </div>
@@ -2252,7 +2267,7 @@ export default function ProductPage({ product, silverRate }) {
                       `Check out this ${product.name} from SIVAAH ✨`,
 
                     url:
-                      `https://sivaah.in/product/${product.slug}`
+                      `https://www.sivaah.in/product/${product.slug}`
                   };
 
                   try {
@@ -2303,7 +2318,7 @@ export default function ProductPage({ product, silverRate }) {
                   <svg className="pdp-trust-icon" viewBox="0 0 24 24">
                     <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" />
                   </svg>
-                  <span className="pdp-trust-label">BIS<br />Hallmarked</span>
+                  <span className="pdp-trust-label">92.5% Silver<br />No Hallmark</span>
                 </div>
                 <div className="pdp-trust-item">
                   <svg className="pdp-trust-icon" viewBox="0 0 24 24">
@@ -2415,7 +2430,7 @@ export default function ProductPage({ product, silverRate }) {
                       <div className="pdp-pricing-meta">
 
                         {product.grams}g •
-                        BIS 925 hallmarked •
+                        92.5% silver (no hallmark) •
                         Rhodium plated •
                         Pan India delivery
 
@@ -2496,11 +2511,11 @@ export default function ProductPage({ product, silverRate }) {
                       <div>
 
                         <div className="pdp-break-title">
-                          Rhodium Plating & Hallmark
+                          Rhodium Plating
                         </div>
 
                         <div className="pdp-break-sub">
-                          Anti Tarnish Rhodium plating for lasting shine & BIS 925 certification
+                          Anti-tarnish rhodium plating for lasting shine
                         </div>
 
                       </div>
@@ -2685,14 +2700,14 @@ export default function ProductPage({ product, silverRate }) {
                 ))}
 
               </div>
-              {/* Hallmark guarantee */}
-              <div className="pdp-hallmark">
-                <svg className="pdp-hallmark-icon" viewBox="0 0 24 24">
+              {/* Honest silver note */}
+              <div className="pdp-honest">
+                <svg className="pdp-honest-icon" viewBox="0 0 24 24">
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                 </svg>
                 <div>
-                  <div className="pdp-hallmark-title">Hallmarked Quality Guarantee</div>
-                  <div className="pdp-hallmark-sub">Every SIVAAH piece is certified &amp; quality-assured</div>
+                  <div className="pdp-honest-title">Honest 92.5% Silver — No Hallmark</div>
+                  <div className="pdp-honest-sub">Real weight and price hisaab shown openly. Exchange policy is our proof.</div>
                 </div>
               </div>
 

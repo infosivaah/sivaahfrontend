@@ -89,7 +89,10 @@ export default function Shop({
     useState(initialHasMore);
 
   const [loading, setLoading] =
-    useState(false);
+    useState(
+      !Array.isArray(initialProducts) ||
+      initialProducts.length === 0
+    );
 
   const [loadingMore, setLoadingMore] =
     useState(false);
@@ -107,6 +110,23 @@ export default function Shop({
    */
   const firstRender =
     useRef(true);
+
+  const lastInitialRef =
+    useRef(initialProducts);
+
+  useEffect(() => {
+    if (lastInitialRef.current !== initialProducts) {
+      lastInitialRef.current = initialProducts;
+      setItems(initialProducts);
+      setHasMoreProducts(initialHasMore);
+      setPage(1);
+      setLoading(
+        !Array.isArray(initialProducts) ||
+        initialProducts.length === 0
+      );
+      firstRender.current = true;
+    }
+  }, [initialProducts, initialHasMore]);
 
 
   /* ==========================================================================
@@ -192,7 +212,11 @@ export default function Shop({
     /*
      * SSR already provided the first page.
      */
-    if (firstRender.current) {
+    if (
+      firstRender.current &&
+      Array.isArray(initialProducts) &&
+      initialProducts.length > 0
+    ) {
 
       firstRender.current = false;
 
@@ -200,6 +224,8 @@ export default function Shop({
 
       return;
     }
+
+    firstRender.current = false;
 
 
     let cancelled = false;
@@ -1251,11 +1277,9 @@ export default function Shop({
 
 
               <p aria-live="polite">
-                {loading
-                  ? "Loading jewellery..."
-                  : category
-                    ? "Explore the current selection"
-                    : "A curated selection of Sivaah designs"}
+                {category
+                  ? "Explore the current selection"
+                  : "A curated selection of Sivaah designs"}
               </p>
 
             </div>
@@ -1267,7 +1291,7 @@ export default function Shop({
               PRODUCTS
           ================================================================ */}
 
-          {loading ? (
+          {loading && items.length === 0 ? (
 
             <section
               className="products-grid"
@@ -1288,6 +1312,8 @@ export default function Shop({
               aria-label={
                 `${activeCategoryName} products`
               }
+              aria-busy={loading || undefined}
+              style={loading ? { opacity: 0.55, transition: "opacity 0.2s ease" } : undefined}
             >
 
               {items.map(
@@ -1351,8 +1377,7 @@ export default function Shop({
               LOAD MORE
           ================================================================ */}
 
-          {!loading &&
-            items.length > 0 &&
+          {items.length > 0 &&
             hasMoreProducts && (
 
               <div className="load-more-wrapper">
@@ -1391,8 +1416,7 @@ export default function Shop({
     CATEGORY DISCOVERY
 ================================================================ */}
 
-          {!loading &&
-            !hasActiveFilters &&
+          {!hasActiveFilters &&
             items.length > 0 &&
             categoryCollections.length > 0 && (
 
@@ -4094,7 +4118,15 @@ export default function Shop({
 
 export async function getServerSideProps({
   query,
+  res,
 }) {
+
+  if (res) {
+    res.setHeader(
+      "Cache-Control",
+      "public, s-maxage=60, stale-while-revalidate=300"
+    );
+  }
 
   try {
 
@@ -4185,11 +4217,13 @@ export async function getServerSideProps({
     ] = await Promise.all([
 
       fetch(
-        `${BACKEND_URL}/api/products/paginated?${productParams.toString()}`
+        `${BACKEND_URL}/api/products/paginated?${productParams.toString()}`,
+        { signal: AbortSignal.timeout(8000) }
       ),
 
       fetch(
-        `${BACKEND_URL}/api/categories`
+        `${BACKEND_URL}/api/categories`,
+        { signal: AbortSignal.timeout(8000) }
       ),
 
     ]);

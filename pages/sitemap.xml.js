@@ -1,6 +1,8 @@
 const BASE_URL =
   "https://www.sivaah.in";
 
+const STATIC_PATHS = ["", "/shop", "/gifts", "/stores", "/stores/faizabad", "/stores/nawabganj", "/offline-policies", "/about", "/925-silver"];
+
 function generateSiteMap({
   products,
   categories
@@ -13,14 +15,7 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
 >
 
 <!-- STATIC -->
-
-<url>
-<loc>${BASE_URL}</loc>
-</url>
-
-<url>
-<loc>${BASE_URL}/shop</loc>
-</url>
+${STATIC_PATHS.map(path => `<url><loc>${BASE_URL}${path}</loc></url>`).join("\n")}
 
 <!-- CATEGORY PAGES -->
 
@@ -79,10 +74,10 @@ export async function getServerSideProps({
       generateSiteMap({
 
         products:
-          products || [],
+          Array.isArray(products) ? products : [],
 
         categories:
-          categories || []
+          Array.isArray(categories) ? categories : []
       });
 
     res.setHeader(

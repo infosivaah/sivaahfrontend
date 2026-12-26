@@ -45,7 +45,7 @@ export default function CategoryPage({
 
         <link
           rel="canonical"
-          href={`https://sivaah.in/collections/${category}`}
+          href={`https://www.sivaah.in/collections/${category}`}
         />
 
       </Head>

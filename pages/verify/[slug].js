@@ -190,7 +190,7 @@ export default function VerifyPage() {
 
                         <p className="tagline">
 
-                            Real Weight • Honest Price • Certified Silver
+                            Real Weight • Honest Price • 92.5% Silver
 
                         </p>
 
@@ -245,7 +245,7 @@ export default function VerifyPage() {
 
                         <p className="description">
 
-                            This jewellery piece has been handcrafted using authentic 925 Sterling Silver and verified under Sivaah quality standards for purity, finishing and craftsmanship.
+                            This jewellery piece has been handcrafted using authentic 925 Sterling Silver and checked under Sivaah quality standards for finishing and craftsmanship. It is 92.5% silver and is not hallmarked.
 
                         </p>
 

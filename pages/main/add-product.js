@@ -39,6 +39,7 @@ useEffect(() => {
     labourPerGram: "",
     mrp: "",
     stock: "",
+    videoUrl: "",
 
     // 🔥 NEW SEO FIELDS
     seoTitle: "",
@@ -204,6 +205,7 @@ useEffect(() => {
         price: calculatedPrice,
         mrp: Number(form.mrp),
         stock: Number(form.stock),
+        videoUrl: (form.videoUrl || "").trim(),
 
         images: imageUrls,
 
@@ -286,6 +288,8 @@ useEffect(() => {
 
       <input className="form-control mb-2" placeholder="MRP" name="mrp" type="number" onChange={handleChange} />
       <input className="form-control mb-3" placeholder="Stock *" name="stock" type="number" onChange={handleChange} />
+      <input className="form-control mb-2" placeholder="Product Video Link (YouTube / Instagram Reel / mp4) — optional, bas link daalo" name="videoUrl" type="url" value={form.videoUrl} onChange={handleChange} />
+      <small className="text-muted d-block mb-3">Video product page par auto-play (muted, loop) chalega. Link khali chhoda toh photo dikhegi.</small>
 
       {/* 🔥 SEO SECTION */}
       <hr />

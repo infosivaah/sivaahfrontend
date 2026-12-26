@@ -23,6 +23,7 @@ export default function EditProduct() {
     price: "",
     mrp: "",
     stock: "",
+    videoUrl: "",
     isActive: true
   });
 
@@ -57,6 +58,7 @@ export default function EditProduct() {
           price: data.price || "",
           mrp: data.mrp || "",
           stock: data.stock || "",
+          videoUrl: data.videoUrl || "",
           isActive: data.isActive ?? true
         });
 
@@ -90,7 +92,8 @@ export default function EditProduct() {
           .filter(Boolean),
         price: Number(form.price),
         mrp: Number(form.mrp),
-        stock: Number(form.stock)
+        stock: Number(form.stock),
+        videoUrl: (form.videoUrl || "").trim()
       };
 
       const res = await fetch(
@@ -201,6 +204,16 @@ export default function EditProduct() {
         value={form.stock}
         onChange={handleChange}
       />
+
+      <input
+        className="form-control mb-2"
+        name="videoUrl"
+        type="url"
+        placeholder="Product Video Link (YouTube / Instagram Reel / mp4) — optional, bas link daalo"
+        value={form.videoUrl}
+        onChange={handleChange}
+      />
+      <small className="text-muted d-block mb-3">Video product page par auto-play (muted, loop) chalega. Link khali chhoda toh photo dikhegi.</small>
 
       <button
         className="btn btn-dark w-100"

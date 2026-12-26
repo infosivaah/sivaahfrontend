@@ -212,6 +212,13 @@ export default function ProductCard({ product }) {
               Premium Finish
             </span>
 
+            {Number(product?.grams) > 0 && (
+              <>
+                <b>•</b>
+                <span>{Number(product.grams)}g</span>
+              </>
+            )}
+
           </div>
 
           {/* =========================

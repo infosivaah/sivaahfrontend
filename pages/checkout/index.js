@@ -80,11 +80,6 @@ export default function Checkout() {
       setAppliedCoupon(code);
       return;
     }
-    if (code === "TESTSIV") {
-      setCouponDiscount(Math.round(totalAmount * 0.99));
-      setAppliedCoupon(code);
-      return;
-    }
     if (code === "SV10") {
       setCouponDiscount(Math.round(totalAmount * 0.10));
       setAppliedCoupon(code);

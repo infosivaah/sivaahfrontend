@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import Image from "next/image";
 import ProductCard from "../components/ProductCard";
+import { allStoresSchemaGraph } from "../lib/stores";
 
 export default function Home({
   products = [],
@@ -21,7 +22,7 @@ export default function Home({
 
         <meta
           name="description"
-          content="Discover Sivaah 925 silver jewellery for everyday wear and meaningful gifting. Explore rings, earrings, pendants, bracelets and more with real product weights and transparent pricing."
+          content="SIVAAH 92.5% silver jewellery in Faizabad, Ayodhya & Nawabganj, Gonda — rings, studs, men's chains, payal and silver gifts with real weight and open price hisaab. Stores open daily 11 AM–8 PM."
         />
 
         <meta
@@ -57,18 +58,7 @@ export default function Home({
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "SIVAAH",
-              url: "https://www.sivaah.in",
-              logo: "https://www.sivaah.in/logo.png",
-              sameAs: [
-                "https://www.instagram.com/sivaah.in",
-              ],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(allStoresSchemaGraph()) }}
         />
       </Head>
 
@@ -1517,7 +1507,7 @@ export default function Home({
               </p>
 
               <Link
-                href="/shop"
+                href="/gifts"
                 className="sivaah-primary-btn"
               >
                 Find A Gift
@@ -1738,6 +1728,28 @@ export default function Home({
 
       </section>
 
+
+
+      {/* STORES / LOCAL SEO */}
+      <section className="sivaah-section">
+        <div className="sivaah-container">
+          <div className="sivaah-eyebrow">VISIT US</div>
+          <h2 className="sivaah-section-title">Silver jewellery stores in Faizabad &amp; Nawabganj</h2>
+          <p>Asli 92.5% silver, real weight aur khula price hisaab — dukaan par aakar dekho, ya WhatsApp par design aur price poochho.</p>
+          <div style={{display:"flex",gap:16,flexWrap:"wrap",marginTop:24}}>
+            <div style={{flex:"1 1 280px",border:"1px solid #e5dbce",borderRadius:16,padding:24}}>
+              <h3>Faizabad, Ayodhya</h3>
+              <p>Chowk, 223, opposite Gun House, Rikabganj, Faizabad 224001<br/>Open daily 11 AM – 8 PM</p>
+              <Link href="/stores/faizabad" className="sivaah-primary-btn">Faizabad Store &amp; Directions</Link>
+            </div>
+            <div style={{flex:"1 1 280px",border:"1px solid #e5dbce",borderRadius:16,padding:24}}>
+              <h3>Nawabganj, Gonda</h3>
+              <p>Shobha Complex, Nawabganj, Gonda 271303<br/>Open daily 11 AM – 8 PM</p>
+              <Link href="/stores/nawabganj" className="sivaah-primary-btn">Nawabganj Store &amp; Directions</Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* =========================================================
           FINAL CTA

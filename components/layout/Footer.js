@@ -32,12 +32,30 @@ export default function Footer() {
               <li>
                 <Link href="/shop">Shop</Link>
               </li>
+              <li>
+                <Link href="/gifts">Gifts</Link>
+              </li>
+              <li>
+                <Link href="/offline-policies">Exchange &amp; Plating Policies</Link>
+              </li>
+              <li>
+                <Link href="/925-silver">925 Silver Guide</Link>
+              </li>
+              <li>
+                <Link href="/stores">Our Stores</Link>
+              </li>
+              <li>
+                <Link href="/stores/faizabad">Faizabad Store</Link>
+              </li>
+              <li>
+                <Link href="/stores/nawabganj">Nawabganj Store</Link>
+              </li>
             </ul>
           </div>
 
           {/* TRUST */}
           <div className="col-md-3">
-            <h6 className="footer-title">Trust & Compliance</h6>
+            <h6 className="footer-title">Trust &amp; Policies</h6>
             <ul className="list-unstyled footer-links mt-3">
               <li>
                 <a
@@ -48,12 +66,13 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href="https://drive.google.com/file/d/1mSgugNo3NaSU8HXgN_hrIRuKGsKJkAL2/view?usp=sharing"
-                  target="_blank"
-                >
-                  Hallmark Certificate
-                </a>
+                <Link href="/offline-policies">Silver Exchange Policy</Link>
+              </li>
+              <li>
+                <Link href="/offline-policies">6-Month Plating Warranty</Link>
+              </li>
+              <li className="footer-desc">
+                92.5% silver. No hallmark — weight, rate and exchange hisaab shown openly.
               </li>
             </ul>
           </div>
@@ -66,7 +85,7 @@ export default function Footer() {
               {/* Email */}
               <li>
                 <FaEnvelope className="me-2" />
-                <a href="mailto:sivaahofficials@gmail.com">
+                <a href="mailto:infosivaah@gmail.com">
                   infosivaah@gmail.com
                 </a>
               </li>
@@ -105,6 +124,32 @@ export default function Footer() {
                 >
                   Facebook
                 </a>
+              </li>
+
+              <li className="mt-3">
+                <strong><Link href="/stores/faizabad">Faizabad Outlet</Link></strong>
+                <br />
+                Chowk, 223, opposite Gun House,
+                <br />
+                Rikabganj, Faizabad,
+                <br />
+                Uttar Pradesh 224001
+                <br />
+                Open daily 11 AM – 8 PM
+                <br />
+                <a href="tel:+918090565000">+91 80905 65000</a>
+              </li>
+
+              <li className="mt-3">
+                <strong><Link href="/stores/nawabganj">Nawabganj</Link></strong>
+                <br />
+                Shobha Complex, Nawabganj,
+                <br />
+                Gonda, Uttar Pradesh 271303
+                <br />
+                Open daily 11 AM – 8 PM
+                <br />
+                <a href="tel:+918090565000">+91 80905 65000</a>
               </li>
             </ul>
           </div>

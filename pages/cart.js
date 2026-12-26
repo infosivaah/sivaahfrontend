@@ -142,7 +142,7 @@ export default function Cart() {
                 </div>
 
                 <div className="cart-empty-card-sub">
-                  Certified purity with premium craftsmanship.
+                  92.5% silver (no hallmark) with premium craftsmanship.
                 </div>
               </div>
 

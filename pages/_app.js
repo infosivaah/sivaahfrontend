@@ -19,26 +19,63 @@ export default function App({ Component, pageProps }) {
 
     import("bootstrap/dist/js/bootstrap.bundle.min.js");
 
-    const handleStart = () => {
-      setLoading(true);
+    let showTimer = null;
+    let hideTimer = null;
+
+    const clearTimers = () => {
+      if (showTimer) clearTimeout(showTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+      showTimer = null;
+      hideTimer = null;
     };
 
-    const handleComplete = () => {
-      setLoading(false);
+    // Single smooth transition: only show the bar if navigation takes
+    // longer than 180ms (prefetched/fast navigations show no loader at
+    // all), and never restart it for hash/same-page changes.
+    const handleStart = (url) => {
+      try {
+        const next = new URL(url, window.location.origin);
+        if (next.pathname === window.location.pathname && next.search === window.location.search) {
+          return;
+        }
+      } catch {}
+      clearTimers();
+      showTimer = setTimeout(() => setLoading(true), 180);
     };
 
-    const handleError = () => {
+    const handleDone = () => {
+      clearTimers();
       setLoading(false);
     };
 
     Router.events.on("routeChangeStart", handleStart);
-    Router.events.on("routeChangeComplete", handleComplete);
-    Router.events.on("routeChangeError", handleError);
+    Router.events.on("routeChangeComplete", handleDone);
+    Router.events.on("routeChangeError", handleDone);
+
+    // Prefetch the shop (and gifts) once the browser is idle, so the
+    // homepage -> shop click is a single instant transition. This also
+    // warms the backend product API before the customer taps Shop.
+    const prefetch = () => {
+      Router.prefetch("/shop").catch(() => {});
+      Router.prefetch("/gifts").catch(() => {});
+    };
+    let idleId = null;
+    let timeoutId = null;
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(prefetch, { timeout: 3000 });
+    } else {
+      timeoutId = setTimeout(prefetch, 1200);
+    }
 
     return () => {
+      clearTimers();
+      if (idleId !== null && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) clearTimeout(timeoutId);
       Router.events.off("routeChangeStart", handleStart);
-      Router.events.off("routeChangeComplete", handleComplete);
-      Router.events.off("routeChangeError", handleError);
+      Router.events.off("routeChangeComplete", handleDone);
+      Router.events.off("routeChangeError", handleDone);
     };
 
   }, []);

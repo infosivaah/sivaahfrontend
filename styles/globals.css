@@ -23,26 +23,31 @@ body {
 }
 
 .sivaah-navigation-loader-active {
-  width: 75%;
   opacity: 1;
-  animation: sivaahLoaderProgress 1.5s ease-in-out infinite;
+  /* One smooth sweep that eases toward 90% and holds there.
+     The old infinite loop restarted 95% -> 10% every 1.5s,
+     which felt like the loader ran 3-4 times and got stuck. */
+  animation: sivaahLoaderProgress 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
 @keyframes sivaahLoaderProgress {
   0% {
-    width: 10%;
+    width: 8%;
   }
 
-  50% {
-    width: 70%;
-  }
-
-  80% {
-    width: 85%;
+  60% {
+    width: 72%;
   }
 
   100% {
-    width: 95%;
+    width: 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sivaah-navigation-loader-active {
+    animation: none;
+    width: 90%;
   }
 }
 #__next {
