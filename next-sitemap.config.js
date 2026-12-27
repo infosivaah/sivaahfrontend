@@ -1,6 +1,7 @@
 /** @type {import('next-sitemap').IConfig} */
 const STATIC_PATHS = [
   "/gifts",
+  "/silver-gifts-in-ayodhya",
   "/stores",
   "/stores/faizabad",
   "/stores/nawabganj",

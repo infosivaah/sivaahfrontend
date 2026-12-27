@@ -32,6 +32,18 @@ export default function StorePage({ store }) {
       q: "What silver jewellery does SIVAAH offer?",
       a: "SIVAAH offers 92.5% Sterling Silver jewellery with real weight and transparent pricing on every piece, backed by our exchange policy.",
     },
+    ...(store.slug === "faizabad"
+      ? [
+          {
+            q: "Where can I buy a silver gift in Ayodhya or Faizabad?",
+            a: "SIVAAH at Chowk, Rikabganj, Faizabad serves Ayodhya and Faizabad with 92.5% Sterling Silver gifts for women, girls and men, including rings, studs, pendants, bracelets and men's chains. The store is open daily from 11 AM to 8 PM.",
+          },
+          {
+            q: "What are good silver gift options in Faizabad?",
+            a: "Popular silver gifts include studs and pendants for her, chains and bracelets for him, and rings or anklets for birthdays, anniversaries, weddings and festive occasions. Every piece shows its real weight and transparent pricing.",
+          },
+        ]
+      : []),
     {
       q: "Can I buy silver jewellery for gifting here?",
       a: "Yes. Choose silver rings, pendants, studs, chains and bracelets for birthdays, anniversaries and weddings. You can also message us on WhatsApp for designs and prices within your budget.",
@@ -135,6 +147,24 @@ Every piece shows its real weight, the silver rate used and a transparent price
             </div>
           ))}
         </div>
+
+        {store.slug === "faizabad" && (
+          <>
+            <h2 className="h5 mb-3">Silver gifts in Ayodhya and Faizabad</h2>
+            <p style={{ maxWidth: 760, lineHeight: 1.8 }}>
+              Searching for a silver gift in Ayodhya or a gift shop in Faizabad? Choose
+              92.5% Sterling Silver jewellery for birthdays, anniversaries, weddings,
+              festive occasions and everyday celebrations. Gift options include rings,
+              studs, pendants and anklets for women and girls, and chains, bracelets and
+              rings for men. Visit our Chowk store to see real weights and transparent
+              pricing, or ask on WhatsApp for options within your budget.
+            </p>
+            <p style={{ maxWidth: 760, lineHeight: 1.8 }}>
+              <Link href="/silver-gifts-in-ayodhya">Read our Ayodhya silver gift guide</Link>
+              {" "}or <Link href="/gifts">shop silver gifts by budget</Link>.
+            </p>
+          </>
+        )}
 
         <h2 className="h5 mb-3">Frequently asked questions</h2>
         {faq.map((f) => (

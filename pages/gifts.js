@@ -21,19 +21,21 @@ export default function GiftsPage() {
   return (
     <>
       <Head>
-        <title>Silver Gifts | 92.5% Silver Jewellery Gifts – SIVAAH</title>
+        <title>Silver Gifts in Ayodhya & Faizabad | 92.5% Silver Jewellery – SIVAAH</title>
         <meta
           name="description"
-          content="Gift 92.5% silver jewellery from SIVAAH — rings, studs, pendants, chains and bracelets for birthday, anniversary and wedding. Real weight and transparent pricing. Faizabad & Nawabganj."
+          content="Silver gifts in Ayodhya and Faizabad from SIVAAH, Chowk. Gift 92.5% Sterling Silver rings, studs, pendants, chains and bracelets for birthday, anniversary and wedding. Real weight and transparent pricing."
         />
         <link rel="canonical" href="https://www.sivaah.in/gifts" />
       </Head>
 
       <div className="container my-5">
         <div className="text-center mb-5">
-          <h1 className="fw-semibold">Silver Gifts</h1>
+          <h1 className="fw-semibold">Silver Gifts in Ayodhya and Faizabad</h1>
           <p style={{ maxWidth: 640, margin: "0 auto", lineHeight: 1.8 }}>
             92.5% Sterling Silver jewellery with real weight and transparent pricing on every piece.
+            Visit SIVAAH at Chowk, Faizabad, or read our{" "}
+            <Link href="/silver-gifts-in-ayodhya">Ayodhya silver gift guide</Link>.
           </p>
         </div>
 

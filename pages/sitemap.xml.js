@@ -1,7 +1,8 @@
 const BASE_URL =
   "https://www.sivaah.in";
 
-const STATIC_PATHS = ["", "/shop", "/gifts", "/stores", "/stores/faizabad", "/stores/nawabganj", "/offline-policies", "/about", "/925-silver"];
+const STATIC_PATHS = ["", "/shop", "/gifts",
+  "/silver-gifts-in-ayodhya", "/stores", "/stores/faizabad", "/stores/nawabganj", "/offline-policies", "/about", "/925-silver"];
 
 function generateSiteMap({
   products,
